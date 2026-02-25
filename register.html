@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DataFlow Pro | Create Account</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body style="display: flex; justify-content: center; align-items: center; height: 100vh; background-color: var(--bg-color);">
+    
+    <div class="feature-card" style="width: 100%; max-width: 400px; text-align: center;">
+        <div class="logo" style="margin-bottom: 20px;">DataFlow Pro</div>
+        <h2 style="margin-bottom: 20px;">Start Your Free Trial</h2>
+        
+        <form id="registerForm" style="display: flex; flex-direction: column; gap: 15px;">
+            <input type="email" id="reg-email" class="auth-input" placeholder="Work Email Address" required>
+            <input type="password" id="reg-password" class="auth-input" placeholder="Create Password" required>
+            
+            <button type="submit" class="btn-primary" style="margin-top: 10px;">Create Account</button>
+        </form>
+        
+        <p id="reg-message" style="margin-top: 15px; font-weight: bold;"></p>
+        <p style="color: var(--text-muted); margin-top: 20px; font-size: 0.9rem;">Already have an account? <a href="login.html" style="color: var(--primary-accent);">Log in here</a></p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

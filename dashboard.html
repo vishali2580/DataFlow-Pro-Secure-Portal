@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DataFlow Pro | Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body style="margin: 0; background-color: var(--bg-color);">
+    
+    <div class="dashboard-container">
+        <div class="sidebar">
+            <div class="logo">DataFlow Pro</div>
+            <div class="sidebar-links">
+                <a href="#" class="nav-tab active" data-target="overview">📊 Overview</a>
+                <a href="#" class="nav-tab" data-target="pipelines">📈 Pipelines</a>
+                <a href="#" class="nav-tab" data-target="settings">⚙️ Settings</a>
+                <a href="#" id="logoutBtn" style="color: #f87171; margin-top: auto;">🚪 Logout</a>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+                <h1 style="margin: 0;">Welcome, <span id="userDisplay" style="color: var(--primary-accent);">User</span></h1>
+                <button class="btn-primary">Generate Report</button>
+            </div>
+
+            <div id="overview" class="tab-content active-tab">
+                <div class="stat-grid">
+                    <div class="stat-box">
+                        <h4>Total Events Ingested</h4>
+                        <h2>1.4B <span style="font-size: 1rem; color: #4ade80;">↑ 12%</span></h2>
+                    </div>
+                    <div class="stat-box">
+                        <h4>Active Pipelines</h4>
+                        <h2>12 <span style="font-size: 1rem; color: var(--text-muted);">- Stable</span></h2>
+                    </div>
+                    <div class="stat-box">
+                        <h4>Cluster Health</h4>
+                        <h2 style="color: #4ade80;">99.9%</h2>
+                    </div>
+                </div>
+
+                <div class="feature-card" style="margin-top: 30px; border-top: none; padding: 20px;">
+                    <h3 style="margin-top: 0; margin-bottom: 20px;">Network Traffic (Last 7 Days)</h3>
+                    <canvas id="trafficChart" height="100"></canvas> 
+                </div>
+            </div>
+
+            <div id="pipelines" class="tab-content" style="display: none;">
+                <div class="feature-card" style="border-top: 4px solid #f59e0b;">
+                    <h3 style="margin-top: 0;">Active Data Pipelines</h3>
+                    <p style="color: var(--text-muted);">View and manage your real-time data streams.</p>
+                    <ul style="list-style: none; padding: 0; margin-top: 20px;">
+                        <li style="padding: 15px; background: rgba(255,255,255,0.05); margin-bottom: 10px; border-radius: 6px; display: flex; justify-content: space-between;">
+                            <span>🟢 User_Activity_Stream</span>
+                            <span style="color: var(--text-muted);">15k events/sec</span>
+                        </li>
+                        <li style="padding: 15px; background: rgba(255,255,255,0.05); margin-bottom: 10px; border-radius: 6px; display: flex; justify-content: space-between;">
+                            <span>🟢 Payment_Gateway_Logs</span>
+                            <span style="color: var(--text-muted);">3k events/sec</span>
+                        </li>
+                        <li style="padding: 15px; background: rgba(255,255,255,0.05); border-radius: 6px; display: flex; justify-content: space-between;">
+                            <span>🟡 Error_Reporting_Queue</span>
+                            <span style="color: #f59e0b;">Syncing...</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div id="settings" class="tab-content" style="display: none;">
+                <div class="feature-card" style="border-top: 4px solid #8b5cf6;">
+                    <h3 style="margin-top: 0;">Account Settings</h3>
+                    <p style="color: var(--text-muted);">Manage your security and API keys here.</p>
+                    <div style="margin-top: 20px;">
+                        <label style="color: var(--text-muted); font-size: 0.9rem;">Your API Key:</label>
+                        <input type="text" value="df_live_98374598237498" readonly class="auth-input" style="margin-top: 5px; opacity: 0.7;">
+                        <button class="btn-secondary" style="margin-left: 0; margin-top: 10px;">Regenerate Key</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
